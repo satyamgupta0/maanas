@@ -23,7 +23,7 @@ services:
       - "6333:6333"
       - "6334:6334"
     volumes:
-      - qdrant_storage:/qdrant/storage
+      - ./data/qdrant_storage:/qdrant/storage
 
   app:
     image: satyamgupta0/manas-backend:latest
@@ -37,15 +37,11 @@ services:
       DATABASE_URL: sqlite+aiosqlite:////app/db/manas.db
       EXPOSE_DOCS: "false"
     volumes:
-      - models_cache:/app/models
-      - manas_db:/app/db
+      - ./data/models_cache:/app/models
+      - ./data/manas_db:/app/db
     depends_on:
       - qdrant
 
-volumes:
-  qdrant_storage:
-  models_cache:
-  manas_db:
 ```
 
 ### Start it
